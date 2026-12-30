@@ -3,6 +3,11 @@ import { initializeApp } from
   "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js";
+
+import {
   getAI,
   getGenerativeModel,
   GoogleAIBackend
@@ -22,6 +27,14 @@ const firebaseConfig = {
 // Initialize Firebase
 export const firebaseApp = initializeApp(firebaseConfig);
 
+// Initialize Firebase App Check
+export const appCheck = initializeAppCheck(firebaseApp, {
+  provider: new ReCaptchaEnterpriseProvider(
+    "6LeapFMuAAAAAB3b_Kv2BbSeuPv8Lj2blD7Mcxnv"
+  ),
+  isTokenAutoRefreshEnabled: true
+});
+
 // Initialize Gemini Developer API
 export const ai = getAI(firebaseApp, {
   backend: new GoogleAIBackend()
@@ -32,7 +45,7 @@ export const model = getGenerativeModel(ai, {
   model: "gemini-4-hydrogen"
 });
 
-// Function to send messages to Gemini
+// Send a prompt to Gemini
 export async function generateAIResponse(prompt) {
   if (typeof prompt !== "string" || !prompt.trim()) {
     throw new Error("Please enter a message.");
