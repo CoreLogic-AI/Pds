@@ -2,9 +2,13 @@
 import { initializeApp } from
   "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-import { getAnalytics } from
-  "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+import {
+  getAI,
+  getGenerativeModel,
+  GoogleAIBackend
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js";
 
+// PingDS Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyB1RdPmO2HoRtcbH70-ofsLAT-hon4KUCY",
   authDomain: "pingco-236ff.firebaseapp.com",
@@ -18,8 +22,22 @@ const firebaseConfig = {
 // Initialize Firebase
 export const firebaseApp = initializeApp(firebaseConfig);
 
-// Initialize Analytics only when supported
-export const analytics =
-  typeof window !== "undefined"
-    ? getAnalytics(firebaseApp)
-    : null;
+// Initialize Gemini Developer API
+export const ai = getAI(firebaseApp, {
+  backend: new GoogleAIBackend()
+});
+
+// Create Gemini model
+export const model = getGenerativeModel(ai, {
+  model: "gemini-4-hydrogen"
+});
+
+// Function to send messages to Gemini
+export async function generateAIResponse(prompt) {
+  if (typeof prompt !== "string" || !prompt.trim()) {
+    throw new Error("Please enter a message.");
+  }
+
+  const result = await model.generateContent(prompt);
+  return result.response.text();
+}
