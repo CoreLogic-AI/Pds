@@ -7,571 +7,384 @@
   <meta name="theme-color" content="#111827">
   <title>Dashboard - PingDS</title>
 
+  <link rel="icon" type="image/png" href="./PingDS%20Development%20Server%20Logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing:border-box; margin:0; padding:0; }
 
     body {
-      font-family: Inter, sans-serif;
-      background: #f5f7fb;
-      color: #172033;
-      min-height: 100vh;
+      font-family:Inter,sans-serif;
+      background:#f5f7fb;
+      color:#172033;
+      min-height:100vh;
     }
 
-    button, input, textarea {
-      font: inherit;
-    }
+    button,input,textarea { font:inherit; }
+    button { cursor:pointer; }
 
-    button {
-      cursor: pointer;
-    }
-
-    .app {
-      display: flex;
-      min-height: 100vh;
-    }
-
-    /* SIDEBAR */
+    .app { display:flex; min-height:100vh; }
 
     .sidebar {
-      width: 255px;
-      background: #111827;
-      color: white;
-      padding: 25px 16px;
-      display: flex;
-      flex-direction: column;
-      flex-shrink: 0;
+      width:255px;
+      background:#111827;
+      color:white;
+      padding:25px 16px;
+      display:flex;
+      flex-direction:column;
+      flex-shrink:0;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 0 10px 35px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:0 10px 35px;
     }
 
-    .brand img {
-      width: 39px;
-      height: 39px;
-      object-fit: contain;
-    }
-
-    .brand h2 {
-      font-size: 21px;
-      font-weight: 800;
-    }
-
-    .brand span {
-      color: #60a5fa;
-    }
+    .brand img { width:39px; height:39px; object-fit:contain; }
+    .brand h2 { font-size:21px; font-weight:800; }
+    .brand span { color:#60a5fa; }
 
     .section-label {
-      color: #8290a6;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      padding: 10px 12px;
+      color:#8290a6;
+      font-size:10px;
+      font-weight:700;
+      letter-spacing:1.5px;
+      padding:10px 12px;
     }
 
-    .nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .nav { display:flex; flex-direction:column; gap:6px; }
 
     .nav button {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      padding: 12px;
-      color: #aab6c8;
-      background: transparent;
-      border: 0;
-      border-radius: 8px;
-      text-align: left;
-      font-size: 13px;
-      transition: .2s;
+      display:flex;
+      align-items:center;
+      gap:13px;
+      padding:12px;
+      color:#aab6c8;
+      background:transparent;
+      border:0;
+      border-radius:8px;
+      text-align:left;
+      font-size:13px;
+      transition:.2s;
     }
 
-    .nav button:hover,
-    .nav button.active {
-      color: white;
-      background: #263750;
+    .nav button:hover,.nav button.active {
+      color:white;
+      background:#263750;
     }
 
-    .nav button.active {
-      box-shadow: inset 3px 0 #3b82f6;
-    }
-
-    .nav svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
+    .nav button.active { box-shadow:inset 3px 0 #3b82f6; }
+    .nav svg { width:18px; height:18px; flex-shrink:0; }
 
     .sidebar-bottom {
-      margin-top: auto;
-      border-top: 1px solid #293447;
-      padding-top: 18px;
+      margin-top:auto;
+      border-top:1px solid #293447;
+      padding-top:18px;
     }
 
-    .user-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px;
-    }
+    .user-card { display:flex; align-items:center; gap:10px; padding:10px; }
 
     .avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #2563eb;
-      display: grid;
-      place-items: center;
-      color: white;
-      font-weight: 700;
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      background:#2563eb;
+      display:grid;
+      place-items:center;
+      color:white;
+      font-weight:700;
     }
 
-    .user-info strong {
-      font-size: 12px;
-      display: block;
-    }
+    .user-info strong { font-size:12px; display:block; }
+    .user-info small { font-size:10px; color:#94a3b8; }
 
-    .user-info small {
-      font-size: 10px;
-      color: #94a3b8;
-    }
-
-    /* MAIN */
-
-    .main {
-      flex: 1;
-      min-width: 0;
-      padding: 28px 32px;
-    }
+    .main { flex:1; min-width:0; padding:28px 32px; }
 
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 32px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:15px;
+      margin-bottom:32px;
     }
 
-    .topbar h1 {
-      font-size: 25px;
-      font-weight: 750;
-    }
+    .topbar h1 { font-size:25px; font-weight:750; }
+    .topbar p { color:#7b8798; font-size:12px; margin-top:7px; }
 
-    .topbar p {
-      color: #7b8798;
-      font-size: 12px;
-      margin-top: 7px;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .top-actions { display:flex; align-items:center; gap:10px; }
 
     .icon-btn {
-      border: 1px solid #e5e9f0;
-      background: white;
-      padding: 10px;
-      border-radius: 9px;
-      color: #64748b;
+      border:1px solid #e5e9f0;
+      background:white;
+      padding:10px;
+      border-radius:9px;
+      color:#64748b;
     }
 
     .primary-btn {
-      background: #2563eb;
-      color: white;
-      border: 0;
-      border-radius: 8px;
-      padding: 11px 16px;
-      font-size: 12px;
-      font-weight: 600;
+      background:#2563eb;
+      color:white;
+      border:0;
+      border-radius:8px;
+      padding:11px 16px;
+      font-size:12px;
+      font-weight:600;
     }
 
-    .primary-btn:hover {
-      background: #1d4ed8;
-    }
+    .primary-btn:hover { background:#1d4ed8; }
 
     .workspace {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 310px;
-      gap: 22px;
-      align-items: start;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 310px;
+      gap:22px;
+      align-items:start;
     }
 
-    .content {
-      min-width: 0;
-    }
+    .content { min-width:0; }
 
     .welcome {
-      background: linear-gradient(115deg, #172c4d, #2563eb);
-      color: white;
-      padding: 27px;
-      border-radius: 14px;
-      margin-bottom: 22px;
+      background:linear-gradient(115deg,#172c4d,#2563eb);
+      color:white;
+      padding:27px;
+      border-radius:14px;
+      margin-bottom:22px;
     }
 
-    .welcome h2 {
-      font-size: 21px;
-      margin-bottom: 10px;
-    }
-
-    .welcome p {
-      color: #dbeafe;
-      font-size: 12px;
-      line-height: 1.7;
-      max-width: 440px;
-    }
+    .welcome h2 { font-size:21px; margin-bottom:10px; }
+    .welcome p { color:#dbeafe; font-size:12px; line-height:1.7; max-width:440px; }
 
     .welcome button {
-      margin-top: 18px;
-      background: white;
-      color: #1d4ed8;
-      border: 0;
-      padding: 10px 14px;
-      border-radius: 7px;
-      font-weight: 700;
-      font-size: 11px;
+      margin-top:18px;
+      background:white;
+      color:#1d4ed8;
+      border:0;
+      padding:10px 14px;
+      border-radius:7px;
+      font-weight:700;
+      font-size:11px;
     }
 
-    /* STATISTICS */
-
     .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 23px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-bottom:23px;
     }
 
     .stat-card {
-      background: white;
-      border: 1px solid #e9edf3;
-      padding: 19px;
-      border-radius: 11px;
+      background:white;
+      border:1px solid #e9edf3;
+      padding:19px;
+      border-radius:11px;
     }
 
     .stat-icon {
-      width: 35px;
-      height: 35px;
-      background: #eff6ff;
-      color: #2563eb;
-      display: grid;
-      place-items: center;
-      border-radius: 9px;
-      margin-bottom: 15px;
+      width:35px;
+      height:35px;
+      background:#eff6ff;
+      color:#2563eb;
+      display:grid;
+      place-items:center;
+      border-radius:9px;
+      margin-bottom:15px;
     }
 
-    .stat-card h3 {
-      font-size: 24px;
-    }
-
-    .stat-card p {
-      color: #8591a2;
-      font-size: 11px;
-      margin-top: 5px;
-    }
-
-    /* PANELS */
+    .stat-card h3 { font-size:24px; }
+    .stat-card p { color:#8591a2; font-size:11px; margin-top:5px; }
 
     .panel {
-      background: white;
-      border: 1px solid #e9edf3;
-      border-radius: 12px;
-      padding: 21px;
-      margin-bottom: 20px;
+      background:white;
+      border:1px solid #e9edf3;
+      border-radius:12px;
+      padding:21px;
+      margin-bottom:20px;
     }
 
     .panel-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:18px;
     }
 
-    .panel-heading h3 {
-      font-size: 14px;
-    }
+    .panel-heading h3 { font-size:14px; }
+    .panel-heading span { color:#2563eb; font-size:11px; }
 
-    .panel-heading span {
-      color: #2563eb;
-      font-size: 11px;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 32px 10px;
-      color: #94a3b8;
-    }
-
-    .empty-state svg {
-      width: 36px;
-      height: 36px;
-      margin-bottom: 12px;
-      color: #94a3b8;
-    }
-
-    .empty-state h4 {
-      color: #475569;
-      font-size: 13px;
-      margin-bottom: 7px;
-    }
-
-    .empty-state p {
-      font-size: 11px;
-    }
-
-    /* UPLOAD */
+    .empty-state { text-align:center; padding:32px 10px; color:#94a3b8; }
+    .empty-state svg { width:36px; height:36px; margin-bottom:12px; color:#94a3b8; }
+    .empty-state h4 { color:#475569; font-size:13px; margin-bottom:7px; }
+    .empty-state p { font-size:11px; }
 
     .upload-zone {
-      border: 1.5px dashed #cbd5e1;
-      border-radius: 10px;
-      padding: 27px 15px;
-      text-align: center;
-      background: #fafcff;
+      border:1.5px dashed #cbd5e1;
+      border-radius:10px;
+      padding:27px 15px;
+      text-align:center;
+      background:#fafcff;
     }
 
-    .upload-zone svg {
-      color: #2563eb;
-      width: 30px;
-      height: 30px;
-      margin-bottom: 12px;
-    }
-
-    .upload-zone h4 {
-      font-size: 13px;
-      margin-bottom: 7px;
-    }
-
-    .upload-zone p {
-      font-size: 11px;
-      color: #94a3b8;
-      margin-bottom: 14px;
-    }
-
-    .upload-zone input {
-      display: none;
-    }
+    .upload-zone svg { color:#2563eb; width:30px; height:30px; margin-bottom:12px; }
+    .upload-zone h4 { font-size:13px; margin-bottom:7px; }
+    .upload-zone p { font-size:11px; color:#94a3b8; margin-bottom:14px; }
+    .upload-zone input { display:none; }
 
     #uploadStatus {
-      font-size: 11px;
-      margin-top: 12px;
-      color: #64748b;
-      overflow-wrap: anywhere;
+      font-size:11px;
+      margin-top:12px;
+      color:#64748b;
+      overflow-wrap:anywhere;
     }
 
-    /* AI CHAT */
-
     .ai-panel {
-      background: white;
-      border: 1px solid #e5eaf1;
-      border-radius: 13px;
-      position: sticky;
-      top: 20px;
-      overflow: hidden;
+      background:white;
+      border:1px solid #e5eaf1;
+      border-radius:13px;
+      position:sticky;
+      top:20px;
+      overflow:hidden;
     }
 
     .ai-header {
-      background: #111827;
-      color: white;
-      padding: 17px;
-      display: flex;
-      align-items: center;
-      gap: 11px;
+      background:#111827;
+      color:white;
+      padding:17px;
+      display:flex;
+      align-items:center;
+      gap:11px;
     }
 
     .ai-logo {
-      width: 34px;
-      height: 34px;
-      background: #2563eb;
-      border-radius: 9px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
+      width:34px;
+      height:34px;
+      background:#2563eb;
+      border-radius:9px;
+      display:grid;
+      place-items:center;
+      font-weight:800;
     }
 
-    .ai-header h3 {
-      font-size: 13px;
-    }
-
-    .ai-header p {
-      color: #9ca3af;
-      font-size: 10px;
-      margin-top: 4px;
-    }
+    .ai-header h3 { font-size:13px; }
+    .ai-header p { color:#9ca3af; font-size:10px; margin-top:4px; }
 
     .ai-messages {
-      height: 350px;
-      overflow-y: auto;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      height:350px;
+      overflow-y:auto;
+      padding:15px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
     }
 
     .message {
-      max-width: 90%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      font-size: 11px;
-      line-height: 1.6;
-      overflow-wrap: anywhere;
-      white-space: pre-wrap;
+      max-width:90%;
+      padding:11px 12px;
+      border-radius:10px;
+      font-size:11px;
+      line-height:1.6;
+      overflow-wrap:anywhere;
+      white-space:pre-wrap;
     }
 
-    .message.bot {
-      background: #f1f5f9;
-      color: #334155;
-      align-self: flex-start;
-    }
-
-    .message.user {
-      background: #2563eb;
-      color: white;
-      align-self: flex-end;
-    }
+    .message.bot { background:#f1f5f9; color:#334155; align-self:flex-start; }
+    .message.user { background:#2563eb; color:white; align-self:flex-end; }
 
     .ai-input {
-      padding: 12px;
-      border-top: 1px solid #edf0f4;
-      display: flex;
-      gap: 8px;
+      padding:12px;
+      border-top:1px solid #edf0f4;
+      display:flex;
+      gap:8px;
     }
 
     .ai-input input {
-      flex: 1;
-      min-width: 0;
-      border: 1px solid #e2e8f0;
-      border-radius: 7px;
-      padding: 10px;
-      outline: none;
-      font-size: 11px;
+      flex:1;
+      min-width:0;
+      border:1px solid #e2e8f0;
+      border-radius:7px;
+      padding:10px;
+      outline:none;
+      font-size:11px;
     }
 
     .ai-input button {
-      background: #2563eb;
-      color: white;
-      border: 0;
-      border-radius: 7px;
-      padding: 0 12px;
+      background:#2563eb;
+      color:white;
+      border:0;
+      border-radius:7px;
+      padding:0 12px;
     }
 
-    /* PAGE NAVIGATION */
+    .page { display:none; }
+    .page.active { display:block; }
 
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .form-group {
-      margin-bottom: 15px;
-    }
+    .form-group { margin-bottom:15px; }
 
     .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 8px;
+      display:block;
+      font-size:12px;
+      font-weight:600;
+      margin-bottom:8px;
     }
 
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #dce2eb;
-      border-radius: 8px;
-      font-size: 12px;
+    .form-group input,.form-group textarea {
+      width:100%;
+      padding:12px;
+      border:1px solid #dce2eb;
+      border-radius:8px;
+      font-size:12px;
     }
 
     .file-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid #edf0f4;
-      font-size: 11px;
-      overflow-wrap: anywhere;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding:12px 0;
+      border-bottom:1px solid #edf0f4;
+      font-size:11px;
+      overflow-wrap:anywhere;
     }
 
-    .file-row a {
-      color: #2563eb;
-    }
+    .file-row a { color:#2563eb; }
 
     #toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: #172033;
-      color: white;
-      padding: 13px 18px;
-      border-radius: 8px;
-      font-size: 12px;
-      display: none;
-      z-index: 100;
+      position:fixed;
+      bottom:22px;
+      right:22px;
+      background:#172033;
+      color:white;
+      padding:13px 18px;
+      border-radius:8px;
+      font-size:12px;
+      display:none;
+      z-index:100;
     }
 
-    .menu-toggle {
-      display: none;
+    .menu-toggle { display:none; }
+
+    @media(max-width:1050px) {
+      .workspace { grid-template-columns:1fr; }
+      .ai-panel { position:static; }
     }
 
-    @media(max-width: 1050px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-
-      .ai-panel {
-        position: static;
-      }
-    }
-
-    @media(max-width: 700px) {
+    @media(max-width:700px) {
       .sidebar {
-        position: fixed;
-        left: -270px;
-        top: 0;
-        bottom: 0;
-        z-index: 50;
-        transition: .25s;
+        position:fixed;
+        left:-270px;
+        top:0;
+        bottom:0;
+        z-index:50;
+        transition:.25s;
       }
 
-      .sidebar.open {
-        left: 0;
-      }
-
-      .main {
-        padding: 20px 15px;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-
-      .topbar h1 {
-        font-size: 20px;
-      }
-
-      .menu-toggle {
-        display: inline-block;
-      }
-
-      .topbar {
-        align-items: flex-start;
-      }
+      .sidebar.open { left:0; }
+      .main { padding:20px 15px; }
+      .stats { grid-template-columns:1fr; }
+      .topbar h1 { font-size:20px; }
+      .menu-toggle { display:inline-block; }
+      .topbar { align-items:flex-start; }
     }
   </style>
 </head>
@@ -579,8 +392,6 @@
 <body>
 
 <div class="app">
-
-  <!-- SIDEBAR -->
 
   <aside class="sidebar" id="sidebar">
 
@@ -592,37 +403,12 @@
     <div class="section-label">WORKSPACE</div>
 
     <nav class="nav">
-
-      <button class="active" data-page="overview">
-        <i data-lucide="layout-dashboard"></i>
-        Overview
-      </button>
-
-      <button data-page="developers">
-        <i data-lucide="messages-square"></i>
-        Chat with Developers
-      </button>
-
-      <button data-page="apps">
-        <i data-lucide="app-window"></i>
-        Add App
-      </button>
-
-      <button data-page="upload">
-        <i data-lucide="upload-cloud"></i>
-        Upload Code
-      </button>
-
-      <button data-page="monitoring">
-        <i data-lucide="activity"></i>
-        Monitoring
-      </button>
-
-      <button data-page="settings">
-        <i data-lucide="settings"></i>
-        Settings
-      </button>
-
+      <button class="active" data-page="overview"><i data-lucide="layout-dashboard"></i> Overview</button>
+      <button data-page="developers"><i data-lucide="messages-square"></i> Chat with Developers</button>
+      <button data-page="apps"><i data-lucide="app-window"></i> Add App</button>
+      <button data-page="upload"><i data-lucide="upload-cloud"></i> Upload Code</button>
+      <button data-page="monitoring"><i data-lucide="activity"></i> Monitoring</button>
+      <button data-page="settings"><i data-lucide="settings"></i> Settings</button>
     </nav>
 
     <div class="sidebar-bottom">
@@ -637,17 +423,13 @@
 
   </aside>
 
-  <!-- MAIN CONTENT -->
-
   <main class="main">
 
     <header class="topbar">
-
       <div>
         <button class="icon-btn menu-toggle" id="menuToggle">
           <i data-lucide="menu"></i>
         </button>
-
         <h1 id="pageTitle">Overview</h1>
         <p>Welcome to your PingDS development workspace.</p>
       </div>
@@ -656,19 +438,13 @@
         <button class="icon-btn" id="refreshBtn" title="Refresh">
           <i data-lucide="refresh-cw"></i>
         </button>
-
-        <button class="primary-btn" id="topAddApp">
-          + New App
-        </button>
+        <button class="primary-btn" id="topAddApp">+ New App</button>
       </div>
-
     </header>
 
     <div class="workspace">
 
       <div class="content">
-
-        <!-- OVERVIEW -->
 
         <section class="page active" id="overview">
 
@@ -678,48 +454,34 @@
               Build applications, upload source code, collaborate
               with developers and manage your projects from one place.
             </p>
-
-            <button onclick="showPage('apps')">
-              Create an application →
-            </button>
+            <button onclick="showPage('apps')">Create an application →</button>
           </div>
 
           <div class="stats">
-
             <div class="stat-card">
-              <div class="stat-icon">
-                <i data-lucide="app-window"></i>
-              </div>
+              <div class="stat-icon"><i data-lucide="app-window"></i></div>
               <h3 id="appCount">0</h3>
               <p>Applications</p>
             </div>
 
             <div class="stat-card">
-              <div class="stat-icon">
-                <i data-lucide="files"></i>
-              </div>
+              <div class="stat-icon"><i data-lucide="files"></i></div>
               <h3 id="fileCount">0</h3>
               <p>Uploaded files (this session)</p>
             </div>
 
             <div class="stat-card">
-              <div class="stat-icon">
-                <i data-lucide="activity"></i>
-              </div>
+              <div class="stat-icon"><i data-lucide="activity"></i></div>
               <h3 id="statusCount">Ready</h3>
               <p>Workspace status</p>
             </div>
-
           </div>
 
           <div class="panel">
             <div class="panel-heading">
               <h3>Recent Applications</h3>
-              <span onclick="showPage('apps')" style="cursor:pointer">
-                View all →
-              </span>
+              <span onclick="showPage('apps')" style="cursor:pointer">View all →</span>
             </div>
-
             <div class="empty-state" id="recentApps">
               <i data-lucide="folder-code"></i>
               <h4>No applications yet</h4>
@@ -730,11 +492,8 @@
           <div class="panel">
             <div class="panel-heading">
               <h3>Recent Uploads</h3>
-              <span onclick="showPage('upload')" style="cursor:pointer">
-                Upload code →
-              </span>
+              <span onclick="showPage('upload')" style="cursor:pointer">Upload code →</span>
             </div>
-
             <div id="recentFiles" class="empty-state">
               <i data-lucide="cloud-upload"></i>
               <h4>No files uploaded</h4>
@@ -744,197 +503,113 @@
 
         </section>
 
-        <!-- DEVELOPER CHAT -->
-
         <section class="page" id="developers">
-
           <div class="panel">
-            <div class="panel-heading">
-              <h3>Chat with Developers</h3>
-            </div>
-
+            <div class="panel-heading"><h3>Chat with Developers</h3></div>
             <div class="empty-state">
               <i data-lucide="messages-square"></i>
               <h4>Developer Community</h4>
-              <p>
-                A dedicated place for developers to discuss
-                projects and collaborate.
-              </p>
+              <p>A dedicated place for developers to discuss projects and collaborate.</p>
               <br>
               <span>Developer messaging backend will be connected next.</span>
             </div>
           </div>
-
         </section>
 
-        <!-- ADD APP -->
-
         <section class="page" id="apps">
-
           <div class="panel">
-            <div class="panel-heading">
-              <h3>Create New Application</h3>
-            </div>
-
+            <div class="panel-heading"><h3>Create New Application</h3></div>
             <form id="appForm">
-
               <div class="form-group">
                 <label>Application Name</label>
-                <input id="appName" required
-                  placeholder="e.g. My First App">
+                <input id="appName" required placeholder="e.g. My First App">
               </div>
-
               <div class="form-group">
                 <label>Description</label>
-                <textarea id="appDescription" rows="4"
-                  placeholder="Describe your application"></textarea>
+                <textarea id="appDescription" rows="4" placeholder="Describe your application"></textarea>
               </div>
-
-              <button class="primary-btn" type="submit">
-                Create Application
-              </button>
-
+              <button class="primary-btn" type="submit">Create Application</button>
             </form>
           </div>
 
           <div class="panel">
-            <div class="panel-heading">
-              <h3>Your Applications</h3>
-            </div>
-            <div id="appList" class="empty-state">
-              No applications created yet.
-            </div>
+            <div class="panel-heading"><h3>Your Applications</h3></div>
+            <div id="appList" class="empty-state">No applications created yet.</div>
           </div>
-
         </section>
-
-        <!-- UPLOAD CODE -->
 
         <section class="page" id="upload">
-
           <div class="panel">
-
-            <div class="panel-heading">
-              <h3>Cloud File Storage</h3>
-            </div>
-
+            <div class="panel-heading"><h3>Cloud File Storage</h3></div>
             <div class="upload-zone">
-
               <i data-lucide="cloud-upload"></i>
-
               <h4>Upload your project files</h4>
-
-              <p>
-                Select code, documents, images or other project files.
-              </p>
-
+              <p>Select code, documents, images or other project files.</p>
               <input type="file" id="fileInput" multiple>
-
-              <button class="primary-btn" id="chooseFiles">
-                Choose Files
-              </button>
-
+              <button class="primary-btn" id="chooseFiles">Choose Files</button>
               <div id="uploadStatus"></div>
-
             </div>
-
           </div>
 
           <div class="panel">
-            <div class="panel-heading">
-              <h3>Stored Files</h3>
-            </div>
-
-            <div id="fileList" class="empty-state">
-              No files uploaded yet.
-            </div>
+            <div class="panel-heading"><h3>Stored Files</h3></div>
+            <div id="fileList" class="empty-state">No files uploaded yet.</div>
           </div>
-
         </section>
 
-        <!-- MONITORING -->
-
         <section class="page" id="monitoring">
-
           <div class="panel">
-            <div class="panel-heading">
-              <h3>System Monitoring</h3>
-            </div>
-
+            <div class="panel-heading"><h3>System Monitoring</h3></div>
             <div class="stats">
-
               <div class="stat-card">
                 <h3 id="monitorApps">0</h3>
                 <p>Applications created</p>
               </div>
-
               <div class="stat-card">
                 <h3 id="monitorFiles">0</h3>
                 <p>Files uploaded this session</p>
               </div>
-
               <div class="stat-card">
                 <h3>Connected</h3>
                 <p>Dashboard interface</p>
               </div>
-
             </div>
-
             <p style="font-size:12px;color:#94a3b8">
               Live application metrics and server monitoring
               will be connected after the backend is configured.
             </p>
           </div>
-
         </section>
 
-        <!-- SETTINGS -->
-
         <section class="page" id="settings">
-
           <div class="panel">
-            <div class="panel-heading">
-              <h3>Account Settings</h3>
-            </div>
-
+            <div class="panel-heading"><h3>Account Settings</h3></div>
             <div class="form-group">
               <label>Username</label>
               <input id="settingsUsername" readonly>
             </div>
-
             <div class="form-group">
               <label>Platform</label>
               <input value="PingDS Development Server" readonly>
             </div>
-
-            <button class="primary-btn" id="logoutBtn"
-              style="background:#dc2626">
+            <button class="primary-btn" id="logoutBtn" style="background:#dc2626">
               Sign Out
             </button>
-
           </div>
-
         </section>
 
       </div>
 
-      <!-- PING AI SIDE WINDOW -->
-
       <aside class="ai-panel">
-
         <div class="ai-header">
-
           <div class="ai-logo">P</div>
-
           <div>
             <h3>Ping AI</h3>
             <p>Gemini-powered assistant</p>
           </div>
-
         </div>
 
         <div class="ai-messages" id="aiMessages">
-
           <div class="message bot">
             Hello! I'm Ping AI.
 
@@ -943,30 +618,16 @@
 
             What are we building today?
           </div>
-
         </div>
 
         <form class="ai-input" id="aiForm">
-
-          <input
-            id="aiInput"
-            placeholder="Ask Ping AI..."
-            autocomplete="off"
-            required
-          >
-
-          <button type="submit" title="Send">
-            <i data-lucide="send"></i>
-          </button>
-
+          <input id="aiInput" placeholder="Ask Ping AI..." autocomplete="off" required>
+          <button type="submit" title="Send"><i data-lucide="send"></i></button>
         </form>
-
       </aside>
 
     </div>
-
   </main>
-
 </div>
 
 <div id="toast"></div>
@@ -975,17 +636,18 @@
 
 <script type="module">
 
-  import { supabase } from "./supabase.js";
   import { generateAIResponse } from "./firebase.js";
 
   // CONFIGURATION
-  // Add your Cloudinary details after creating an upload preset.
 
   const CLOUDINARY_CLOUD_NAME = "oosqb3zj";
   const CLOUDINARY_UPLOAD_PRESET = "PingDS uploads";
 
   const SUPABASE_FUNCTION_URL =
     "https://dtstxaathkqqamppgxms.supabase.co/functions/v1";
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable__KY22ZcHlsnLDy0JGYLc7A_-Xay_qaL";
 
   const $ = id => document.getElementById(id);
 
@@ -994,6 +656,18 @@
 
   let applications = [];
   let uploadedFiles = [];
+
+  // SAFE HTML
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
 
   // AUTHENTICATION
 
@@ -1012,42 +686,101 @@
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "apikey": "sb_publishable__KY22ZcHlsnLDy0JGYLc7A_-Xay_qaL"
+            "apikey": SUPABASE_PUBLISHABLE_KEY
           },
           body: JSON.stringify({ token: sessionToken })
         }
       );
 
-      const result = await response.json();
+      const responseText = await response.text();
 
-      if (!response.ok || !result.valid ||
-          result.username !== username) {
-        throw new Error("Session expired");
+      console.log("PDS Verify HTTP status:", response.status);
+      console.log("PDS Verify response:", responseText);
+
+      let result;
+
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        throw new Error(
+          "pds-verify returned an invalid response: " + responseText
+        );
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || `Verification server error: ${response.status}`
+        );
+      }
+
+      if (result.valid !== true) {
+        sessionStorage.removeItem("pds_session");
+        sessionStorage.removeItem("pds_username");
+        location.replace("login.html");
+        return false;
+      }
+
+      if (
+        result.username &&
+        result.username.toLowerCase() !== username.toLowerCase()
+      ) {
+        throw new Error("Session username does not match.");
       }
 
       return true;
 
     } catch (error) {
 
-      sessionStorage.removeItem("pds_session");
-      sessionStorage.removeItem("pds_username");
+      console.error("PingDS session verification failed:", error);
 
-      location.replace("login.html");
+      document.body.innerHTML = `
+        <div style="
+          font-family:Arial;
+          padding:40px;
+          max-width:650px;
+          margin:60px auto;
+          background:#fff;
+          border:1px solid #ddd;
+          border-radius:12px;
+        ">
+          <h2 style="color:#dc2626;">Session verification error</h2>
+          <p style="margin-top:15px;">${escapeHTML(error.message)}</p>
+          <p style="margin-top:15px;color:#666;">
+            Your saved session has not been deleted.
+            Check the browser console for details.
+          </p>
+          <button onclick="location.reload()" style="
+            margin-top:20px;
+            padding:10px 18px;
+            background:#2563eb;
+            color:white;
+            border:0;
+            border-radius:6px;
+            cursor:pointer;
+          ">Try again</button>
+        </div>
+      `;
+
       return false;
     }
   }
 
-  if (await verifySession()) {
-    $("sidebarUsername").textContent = username;
-    $("settingsUsername").value = username;
-    $("userAvatar").textContent = username.charAt(0).toUpperCase();
-  } else {
-    throw new Error("Authentication required");
+  const authenticated = await verifySession();
+
+  if (!authenticated) {
+    throw new Error("Authentication required.");
   }
+
+  $("sidebarUsername").textContent = username;
+  $("settingsUsername").value = username;
+  $("userAvatar").textContent = username.charAt(0).toUpperCase();
 
   // NAVIGATION
 
   window.showPage = function(page) {
+
+    const target = $(page);
+    if (!target) return;
 
     document.querySelectorAll(".page").forEach(section => {
       section.classList.remove("active");
@@ -1057,7 +790,7 @@
       button.classList.remove("active");
     });
 
-    $(page).classList.add("active");
+    target.classList.add("active");
 
     const button = document.querySelector(
       `.nav button[data-page="${page}"]`
@@ -1066,16 +799,15 @@
     if (button) button.classList.add("active");
 
     const titles = {
-      overview: "Overview",
-      developers: "Chat with Developers",
-      apps: "Applications",
-      upload: "Upload Code",
-      monitoring: "Monitoring",
-      settings: "Settings"
+      overview:"Overview",
+      developers:"Chat with Developers",
+      apps:"Applications",
+      upload:"Upload Code",
+      monitoring:"Monitoring",
+      settings:"Settings"
     };
 
     $("pageTitle").textContent = titles[page] || "Dashboard";
-
     $("sidebar").classList.remove("open");
   };
 
@@ -1115,17 +847,14 @@
 
     if (!name) return;
 
-    const app = {
-      id: crypto.randomUUID(),
+    applications.push({
+      id:crypto.randomUUID(),
       name,
       description,
-      createdAt: new Date().toISOString()
-    };
-
-    applications.push(app);
+      createdAt:new Date().toISOString()
+    });
 
     renderApplications();
-
     $("appForm").reset();
 
     toast("Application added to this dashboard session.");
@@ -1152,16 +881,6 @@
     `).join("");
   }
 
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
-  }
-
   // CLOUDINARY FILE UPLOAD
 
   $("chooseFiles").addEventListener("click", () => {
@@ -1174,18 +893,9 @@
 
     if (!files.length) return;
 
-    if (
-      CLOUDINARY_CLOUD_NAME.startsWith("YOUR_") ||
-      CLOUDINARY_UPLOAD_PRESET.startsWith("YOUR_")
-    ) {
-      toast("Configure your Cloudinary cloud name and preset first.");
-      return;
-    }
-
     for (const file of files) {
 
-      $("uploadStatus").textContent =
-        `Uploading ${file.name}...`;
+      $("uploadStatus").textContent = `Uploading ${file.name}...`;
 
       try {
 
@@ -1199,8 +909,8 @@
         formData.append("folder", `pingds/${username}`);
 
         const response = await fetch(endpoint, {
-          method: "POST",
-          body: formData
+          method:"POST",
+          body:formData
         });
 
         const result = await response.json();
@@ -1209,14 +919,12 @@
           throw new Error(result.error?.message || "Upload failed");
         }
 
-        const uploaded = {
-          name: file.name,
-          url: result.secure_url,
-          publicId: result.public_id,
-          resourceType: result.resource_type
-        };
-
-        uploadedFiles.push(uploaded);
+        uploadedFiles.push({
+          name:file.name,
+          url:result.secure_url,
+          publicId:result.public_id,
+          resourceType:result.resource_type
+        });
 
         renderFiles();
 
@@ -1242,38 +950,33 @@
     const html = uploadedFiles.map(file => `
       <div class="file-row">
         <span>${escapeHTML(file.name)}</span>
-        <a href="${escapeHTML(file.url)}"
-           target="_blank" rel="noopener noreferrer">
+        <a href="${escapeHTML(file.url)}" target="_blank" rel="noopener noreferrer">
           Open file
         </a>
       </div>
     `).join("");
 
-    $("fileList").innerHTML =
-      html || "No files uploaded yet.";
+    $("fileList").innerHTML = html || "No files uploaded yet.";
 
-    $("recentFiles").innerHTML =
-      html || `
-        <i data-lucide="cloud-upload"></i>
-        <h4>No files uploaded</h4>
-        <p>Your uploaded files will appear here.</p>
-      `;
+    $("recentFiles").innerHTML = html || `
+      <i data-lucide="cloud-upload"></i>
+      <h4>No files uploaded</h4>
+      <p>Your uploaded files will appear here.</p>
+    `;
 
     lucide.createIcons();
   }
 
   // PING AI
 
-  function addMessage(message, type) {
+  function addMessage(message,type) {
 
     const element = document.createElement("div");
-
     element.className = `message ${type}`;
     element.textContent = message;
 
     $("aiMessages").appendChild(element);
-    $("aiMessages").scrollTop =
-      $("aiMessages").scrollHeight;
+    $("aiMessages").scrollTop = $("aiMessages").scrollHeight;
 
     return element;
   }
@@ -1283,21 +986,18 @@
     event.preventDefault();
 
     const prompt = $("aiInput").value.trim();
-
     if (!prompt) return;
 
     $("aiInput").value = "";
+    addMessage(prompt,"user");
 
-    addMessage(prompt, "user");
-
-    const loading = addMessage("Ping AI is thinking...", "bot");
+    const loading = addMessage("Ping AI is thinking...","bot");
 
     $("aiInput").disabled = true;
 
     try {
 
       const answer = await generateAIResponse(prompt);
-
       loading.textContent = answer || "No response received.";
 
     } catch (error) {
@@ -1305,17 +1005,15 @@
       loading.textContent =
         "Sorry, I couldn't respond. Please check the Firebase AI setup.";
 
-      console.error("Ping AI error:", error);
+      console.error("Ping AI error:",error);
 
     } finally {
 
       $("aiInput").disabled = false;
       $("aiInput").focus();
+      $("aiMessages").scrollTop = $("aiMessages").scrollHeight;
 
-      $("aiMessages").scrollTop =
-        $("aiMessages").scrollHeight;
     }
-
   });
 
   // SIGN OUT
@@ -1324,17 +1022,24 @@
 
     try {
 
-      await fetch(`${SUPABASE_FUNCTION_URL}/pds-logout`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": "sb_publishable__KY22ZcHlsnLDy0JGYLc7A_-Xay_qaL"
-        },
-        body: JSON.stringify({ token: sessionToken })
-      });
+      const response = await fetch(
+        `${SUPABASE_FUNCTION_URL}/pds-logout`,
+        {
+          method:"POST",
+          headers:{
+            "Content-Type":"application/json",
+            "apikey":SUPABASE_PUBLISHABLE_KEY
+          },
+          body:JSON.stringify({token:sessionToken})
+        }
+      );
+
+      if (!response.ok) {
+        console.warn("Server logout failed:", await response.text());
+      }
 
     } catch (error) {
-      console.error("Logout request failed:", error);
+      console.error("Logout request failed:",error);
     }
 
     sessionStorage.removeItem("pds_session");
