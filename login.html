@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,11 +9,8 @@
   <title>Sign In - PingDS</title>
 
   <!-- PingDS Browser Favicon -->
-  <link
-    rel="icon"
-    type="image/png"
-    href="./PingDS%20Development%20Server%20Logo.png"
-  >
+  <link rel="icon" type="image/png"
+    href="./PingDS%20Development%20Server%20Logo.png">
 
   <link rel="apple-touch-icon"
     href="./PingDS%20Development%20Server%20Logo.png">
@@ -437,7 +434,6 @@
   <!-- HEADER -->
 
   <header>
-
     <a href="index.html" class="brand">
 
       <img
@@ -452,14 +448,12 @@
     <a href="index.html" class="back-link">
       ← Back to home
     </a>
-
   </header>
 
 
   <!-- LOGIN SECTION -->
 
   <main>
-
     <div class="login-container">
 
       <section class="login-card">
@@ -622,17 +616,12 @@
 
 
       <p class="help-text">
-
         Access to PingDS is available to authorized accounts.
-
         <br>
-
         Need help? Contact your PingDS administrator.
-
       </p>
 
     </div>
-
   </main>
 
 
@@ -677,18 +666,14 @@
     // DISPLAY MESSAGE
 
     function showMessage(text, type) {
-
       message.textContent = text;
-
       message.className = "message " + type;
-
     }
 
 
     // LOADING STATE
 
     function setLoading(loading) {
-
       loginButton.disabled = loading;
 
       spinner.style.display =
@@ -697,7 +682,6 @@
       buttonText.textContent = loading
         ? "Verifying account..."
         : "Sign in to PingDS";
-
     }
 
 
@@ -744,25 +728,24 @@
         passwordInput.value;
 
       if (!username || !password) {
-
         showMessage(
           "Please enter your username and password.",
           "error"
         );
 
         return;
-
       }
 
       setLoading(true);
-
       message.className = "message";
 
       try {
 
+        // STEP 1: Authenticate with pds-login
+
         const { data, error } =
           await supabase.functions.invoke(
-            "pds-verfiy",
+            "pds-login",
             {
               body: {
                 username,
@@ -772,19 +755,19 @@
           );
 
         if (error) {
-          throw error;
-        }
-
-        if (!data?.success || !data?.token) {
-
+          console.error("Login function error:", error);
           throw new Error(
-            data?.error ||
-            "Invalid username or password."
+            error.message || "Could not connect to login service."
           );
-
         }
 
-        // Save temporary PingDS session.
+        if (!data?.success || !data?.token || !data?.username) {
+          throw new Error(
+            data?.error || "Invalid username or password."
+          );
+        }
+
+        // STEP 2: Save temporary PingDS session
 
         sessionStorage.setItem(
           "pds_session",
@@ -831,15 +814,22 @@
 
       try {
 
+        // Verify the saved token using pds-verify
+
         const { data, error } =
           await supabase.functions.invoke(
-            "pds-verfiy",
+            "pds-verify",
             {
               body: { token }
             }
           );
 
-        if (!error && data?.valid) {
+        if (error) {
+          console.error("Session verification error:", error);
+          throw error;
+        }
+
+        if (data?.valid === true) {
 
           window.location.replace("dashboard.html");
 
@@ -867,3 +857,4 @@
 
 </body>
 </html>
+```
